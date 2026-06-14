@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Shirulin</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <style>
+        /* IMPORTAR FUENTE LOCAL */
+        @font-face {
+            font-family: 'MinecraftTen';
+            src: url('MinecraftTen.ttf') format('truetype');
+        }
+
+        /* VARIABLES DE COLOR */
+        :root {
+            --verde-shirulin: #378b2e; 
+            --verde-claro: #45a83a; 
+        }
+
+        /* Estilos básicos */
+        body {
+            margin: 0;
+            padding-top: 60px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212; 
+            color: #ffffff;
+        }
+
+        /* ----- MARCO SUPERIOR (Estilo Tesla) ----- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: rgba(18, 18, 18, 0.95); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid #333;
+            display: flex;
+            align-items: center;
+            padding: 0 40px; 
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        .navbar .nav-logo {
+            font-family: 'MinecraftTen', sans-serif;
+            letter-spacing: 2px;
+            margin: 0;
+            display: flex;
+            align-items: flex-end; 
+        }
+        .navbar .nav-logo .verde {
+            color: var(--verde-shirulin);
+            font-size: 2.8rem; 
+            line-height: 0.75; 
+        }
+        .navbar .nav-logo .blanco {
+            color: #ffffff;
+            margin-left: 10px;
+            font-size: 1.2rem;
+            line-height: 0.75;
+            position: relative;
+            top: 2px; 
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container {
+            max-width: 1600px; 
+            margin: 0 auto;
+            padding: 0 40px; 
+        }
+
+        /* ----- SECCIÓN: PERFIL Y DESCRIPCIÓN ----- */
+        .about-section {
+            display: flex;
+            gap: 40px; 
+            align-items: center;
+            padding-top: 90px;
+            margin-bottom: 60px; /* Un poco más de espacio antes de los proyectos */
+        }
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px; 
+            background-color: #2a2a2a; 
+            border: 2px solid #333;
+            flex-shrink: 0; 
+        }
+        .about-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .about-text h1 {
+            font-family: 'MinecraftTen', sans-serif;
+            font-size: 4rem;
+            margin: 0 0 5px 0;
+            color: #ffffff; 
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+        .about-text .subtitle {
+            font-size: 1.2rem;
+            color: #aaaaaa;
+            margin: 0 0 20px 0;
+        }
+        .about-text .description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #dddddd;
+            max-width: 800px; 
+            margin: 0;
+        }
+
+        /* Títulos Principales de las Secciones */
+        .section-title {
+            font-family: 'MinecraftTen', sans-serif;
+            text-align: left;
+            font-size: 2.5rem;
+            margin: 40px 0 20px 0; 
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+            color: #ffffff;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        /* Sub-títulos de las Secciones (Ej. Dva, Fortnite Gliders) */
+        .sub-section-title {
+            font-family: 'MinecraftTen', sans-serif;
+            text-align: left;
+            font-size: 1.8rem;
+            margin: 30px 0 15px 0; 
+            color: var(--verde-claro); /* Destacado en verde claro */
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        /* Galería en cuadrícula */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* Tarjetas de los proyectos */
+        .project {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; 
+        }
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(55, 139, 46, 0.3); 
+        }
+        .project img, .project video {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        .project img:hover {
+            opacity: 0.8;
+        }
+        .project-info {
+            padding: 15px;
+        }
+        .project-info h3 {
+            font-family: 'MinecraftTen', sans-serif;
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: var(--verde-shirulin); 
+        }
+        .project-info p {
+            margin: 0;
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        /* ----- EFECTO LIGHTBOX (Imagen en grande) ----- */
+        .lightbox {
+            display: none; 
+            position: fixed;
+            z-index: 1001; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            backdrop-filter: blur(10px); 
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox-wrapper {
+            position: relative;
+            max-width: 80%; 
+            max-height: 85vh; 
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            animation: zoomIn 0.3s ease;
+            overflow: hidden; 
+        }
+        .lightbox-wrapper img {
+            display: block;
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+        .lightbox-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 60px 30px 25px 30px; 
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+            box-sizing: border-box;
+            text-align: left; 
+            pointer-events: none; 
+        }
+        .lightbox-caption h3 {
+            font-family: 'MinecraftTen', sans-serif;
+            color: var(--verde-shirulin);
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8); 
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #fff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            z-index: 1002;
+        }
+        .close:hover {
+            color: var(--verde-shirulin);
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+        }
+        footer h2 {
+            font-family: 'MinecraftTen', sans-serif;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        a.btn {
+            background-color: var(--verde-shirulin);
+            color: #ffffff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        a.btn:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* REGLAS RESPONSIVAS */
+        @media (max-width: 768px) {
+            .about-section {
+                flex-direction: column; 
+                align-items: center;
+                text-align: center;
+            }
+            .navbar {
+                justify-content: center; 
+                padding: 0;
+            }
+            .main-container {
+                padding: 0 20px; 
+            }
+            .lightbox-caption h3 {
+                font-size: 1.8rem; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="nav-logo">
+            <span class="verde">SHIRULIN</span><span class="blanco">PORTFOLIO</span>
+        </h2>
+    </nav>
+
+    <div class="main-container">
+
+        <section class="about-section">
+            <img src="Sections/pfp.jpg" alt="Foto de perfil de Shirulin" class="profile-pic">
+            
+            <div class="about-text">
+                <h1>SHIRU OLVERA</h1>
+                <p class="subtitle">Artista 3D</p>
+                <p class="description">
+                    ¡Hola! Soy shiru olvera, Me gusta crear props, cosméticos y mobs que encajen de forma natural con la estética de Minecraft. Para los mobs, suelo mantener un estilo vanilla, utilizando pocas articulaciones para lograr modelos con el estilo original del videojuego y que ademas sean fáciles de animar, sin perder la esencia del juego.<br><br>Normalmente trabajo a partir de referencias y utilizo texturas de 16x, enfocándome principalmente en Generic Models. Mi objetivo es crear assets visualmente consistentes y funcionales que se integren de manera natural en cada proyecto. Aunque estas son mis principales áreas de experiencia, puedo adaptarme a distintos tipos de modelos y a las necesidades específicas de cada trabajo.
+                </p>
+            </div>
+        </section>
+
+        <!-- TÍTULO PRINCIPAL: PROYECTOS PERSONALES -->
+        <h2 class="section-title">Proyectos Personales</h2>
+
+        <!-- SUBSECCIÓN: DVA -->
+        <h3 class="sub-section-title">Dva</h3>
+        <section class="gallery">
+            
+            <!-- Proyecto Dva 1 (GIF) -->
+            <div class="project">
+                <img src="Sections/Dva/dva.gif" alt="Dva Animación">
+                <div class="project-info">
+                    <h3>Dva Animada</h3>
+                    <p></p>
+                </div>
+            </div>
+
+            <!-- Proyecto Dva 2 (Estática) -->
+            <div class="project">
+                <img src="Sections/Dva/dvastatic.jpeg" alt="Dva Render Estático">
+                <div class="project-info">
+                    <h3>Dva Modelo</h3>
+                    <p></p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SUBSECCIÓN: FORTNITE GLIDERS -->
+        <h3 class="sub-section-title">Fortnite Gliders</h3>
+        <section class="gallery">
+            
+            <!-- Proyecto 1 -->
+            <div class="project">
+                <img src="Sections/FortniteGliders/GjE2piNXsAEwLsX.jpeg" alt="Glider 1">
+                <div class="project-info">
+                    <h3>Nombre del Glider</h3>
+                    <p></p>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="project">
+                <img src="Sections/FortniteGliders/GjE2pi7XUAA4FAj.jpeg" alt="Glider 2">
+                <div class="project-info">
+                    <h3>Otro Glider</h3>
+                    <p></p>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <h2>¿Trabajamos juntos?</h2>
+        <p>Estoy disponible para proyectos freelance y comisiones.</p>
+        <br>
+        <a href="https://x.com/ShiruArtOMG" target="_blank" rel="noopener noreferrer" class="btn">Contáctame en X</a>
+    </footer>
+
+    <!-- CONTENEDOR DEL LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <div class="lightbox-wrapper">
+            <img id="lightbox-img" src="" alt="Vista ampliada">
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title">Título del Proyecto</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const closeBtn = document.querySelector('.close');
+        
+        const projects = document.querySelectorAll('.project');
+
+        projects.forEach(project => {
+            const img = project.querySelector('img');
+            const title = project.querySelector('.project-info h3').innerText; 
+
+            if(img) {
+                img.addEventListener('click', () => {
+                    lightbox.style.display = 'flex'; 
+                    lightboxImg.src = img.src; 
+                    lightboxTitle.innerText = title; 
+                });
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.style.display = 'none'; 
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
